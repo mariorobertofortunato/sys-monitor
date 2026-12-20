@@ -15,7 +15,7 @@ export default class SysMonPreferences extends ExtensionPreferences {
 
         const generalGroup = new Adw.PreferencesGroup({
             title: _('General'),
-            description: _('Refresh rate and appearance.'),
+            description: _('Configure how often system metrics are refreshed.'),
         });
 
         const intervalRow = new Adw.SpinRow({
@@ -30,25 +30,11 @@ export default class SysMonPreferences extends ExtensionPreferences {
         settings.bind('refresh-interval', intervalRow, 'value', Gio.SettingsBindFlags.DEFAULT);
         generalGroup.add(intervalRow);
 
-        const monochromeRow = new Adw.SwitchRow({
-            title: _('Monochrome mode'),
-            subtitle: _('Use one neutral color instead of status colors.'),
-        });
-        settings.bind('monochrome-mode', monochromeRow, 'active', Gio.SettingsBindFlags.DEFAULT);
-        generalGroup.add(monochromeRow);
-
-        const compactRow = new Adw.SwitchRow({
-            title: _('Compact Mode'),
-            subtitle: _('Remove panel separators and reduce popup spacing.'),
-        });
-        settings.bind('compact-mode', compactRow, 'active', Gio.SettingsBindFlags.DEFAULT);
-        generalGroup.add(compactRow);
-
         page.add(generalGroup);
 
         const panelGroup = new Adw.PreferencesGroup({
             title: _('Panel'),
-            description: _('Choose what the panel button shows. The arrow opens the popup.'),
+            description: _('Choose what the panel button shows. Click it to open the popup.'),
         });
 
         const valuesRow = new Adw.SwitchRow({

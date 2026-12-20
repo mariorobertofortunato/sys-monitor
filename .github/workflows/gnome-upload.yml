@@ -70,7 +70,7 @@ jobs:
             unzip -t "$file"
           done
 
-      - name: Upload all variants to GNOME Extensions
+      - name: Upload package to GNOME Extensions
         env:
           GNOME_USERNAME: ${{ secrets.GNOME_USERNAME }}
           GNOME_PASSWORD: ${{ secrets.GNOME_PASSWORD }}
@@ -96,7 +96,7 @@ jobs:
           shopt -s nullglob
           FILES=(release-zips/*.zip)
 
-          echo "Uploading ${#FILES[@]} ZIP files..."
+          echo "Uploading ${#FILES[@]} package(s)..."
 
           gnome-extensions upload \
             --accept-tos \

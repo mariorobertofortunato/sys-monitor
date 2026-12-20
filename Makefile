@@ -1,29 +1,22 @@
 
 SHELL := /bin/bash
 
-UUID := $(shell jq -r '.uuid' metadata.json)
 VERSION := $(shell jq -r '.version' metadata.json)
-PACK_OUT := $(UUID).shell-extension.zip
 
-.PHONY: check pack pack-zip pack-dual production install
+.PHONY: check pack pack-zip production install
 
 # Run all project checks
 check:
 	./scripts/check-all.sh
 
-# Build both variants and install the matching variant
+# Build the extension and install it
 pack:
-	./scripts/pack-dual.sh
-	./scripts/install-variant.sh
+	./scripts/pack-install.sh
 
-# Build both ZIP artifacts
+# Build the extension ZIP
 pack-zip:
-	./scripts/pack-dual.sh
+	./scripts/pack.sh
 	@echo "Artifacts in dist/"
-
-# Build both variants without installing
-pack-dual:
-	./scripts/pack-dual.sh
 
 # Complete production validation and build
 production: check pack-zip
@@ -32,7 +25,7 @@ production: check pack-zip
 	@echo "Artifacts:"
 	@ls -lh dist/*.zip
 
-# Install the matching GNOME Shell variant
+# Install the extension
 install:
-	./scripts/install-variant.sh
+	./scripts/install-extension.sh
 

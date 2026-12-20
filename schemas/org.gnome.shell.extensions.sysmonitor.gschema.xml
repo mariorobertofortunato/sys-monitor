@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?> 
-<schemalist> 
-  <schema id="org.gnome.shell.extensions.sysmon" 
-          path="/org/gnome/shell/extensions/sysmon/"> 
-    <key name="refresh-interval" type="i"> 
-      <default>2</default> 
+<schemalist>
+  <schema id="org.gnome.shell.extensions.sysmonitor"
+          path="/org/gnome/shell/extensions/sysmonitor/">
+    <key name="refresh-interval" type="i">
+      <default>2</default>
       <summary>Refresh interval in seconds</summary> 
-    </key> 
-    <key name="monochrome-mode" type="b">
-      <default>false</default>
-      <summary>Use monochrome indicators</summary>
-    </key>
-    <key name="compact-mode" type="b">
-      <default>false</default>
-      <summary>Use a compact panel and popup layout</summary>
     </key>
     <key name="panel-show-values" type="b">
       <default>true</default>
@@ -53,6 +45,6 @@
     <key name="popup-show-network" type="b">
       <default>true</default>
       <summary>Show the network graphs in the popup</summary>
-    </key> 
-  </schema> 
-</schemalist> 
+    </key>
+  </schema>
+</schemalist>
