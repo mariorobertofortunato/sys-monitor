@@ -1,9 +1,9 @@
 {
   "name": "System Monitor",
-  "description": "CPU, GPU, RAM, Swap, Disk and Network metrics in your panel",
-  "uuid": "sysmonitor@talhasiddique7",
-  "settings-schema": "org.gnome.shell.extensions.sysmon",
-  "gettext-domain": "sysmonitor@talhasiddique7",
+  "description": "Compact CPU, GPU, RAM, Swap, and network monitoring for your panel",
+  "uuid": "sysmonitor@mariorobertofortunato",
+  "settings-schema": "org.gnome.shell.extensions.sysmonitor",
+  "gettext-domain": "sysmonitor@mariorobertofortunato",
   "shell-version": [
     "45",
     "46",
@@ -13,6 +13,6 @@
     "50",
     "51"
   ],
-  "version": 12,
-  "url": "https://extensions.gnome.org/extension/9838/system-monitor/"
+  "version": 1,
+  "url": "https://github.com/mariorobertofortunato/sys-monitor"
 }
